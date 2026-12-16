@@ -13,20 +13,33 @@ import rehypeKatex from "rehype-katex";
 export default defineConfig({
   fonts: [
     {
-      provider: fontProviders.fontsource(),
+      provider: fontProviders.local(),
       name: "Inter",
       cssVariable: "--font-inter",
-      weights: [400, 600, 700],
-      styles: ["normal"],
-      subsets: ["latin"],
-    },
-    {
-      provider: fontProviders.fontsource(),
-      name: "Inter",
-      cssVariable: "--font-inter",
-      weights: [400],
-      styles: ["italic"],
-      subsets: ["latin"],
+      options: {
+        variants: [
+          {
+            src: ["@fontsource/inter/files/inter-latin-400-normal.woff2"],
+            weight: "400",
+            style: "normal",
+          },
+          {
+            src: ["@fontsource/inter/files/inter-latin-600-normal.woff2"],
+            weight: "600",
+            style: "normal",
+          },
+          {
+            src: ["@fontsource/inter/files/inter-latin-700-normal.woff2"],
+            weight: "700",
+            style: "normal",
+          },
+          {
+            src: ["@fontsource/inter/files/inter-latin-400-italic.woff2"],
+            weight: "400",
+            style: "italic",
+          },
+        ],
+      },
     },
   ],
   integrations: [mdx()],

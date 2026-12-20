@@ -24,6 +24,11 @@ export default defineConfig({
             style: "normal",
           },
           {
+            src: ["@fontsource/inter/files/inter-latin-500-normal.woff2"],
+            weight: "500",
+            style: "normal",
+          },
+          {
             src: ["@fontsource/inter/files/inter-latin-600-normal.woff2"],
             weight: "600",
             style: "normal",

@@ -3,39 +3,69 @@ import MdiMenu from "~icons/mdi/menu";
 
 import { Image } from "astro:assets";
 import geeeWide from "../images/geee_wide.svg";
+
+const links = [
+  { href: "/", label: "Home" },
+  { href: "/research", label: "Research" },
+  { href: "/group", label: "Group" },
+  { href: "/publications", label: "Publications" },
+  { href: "/teaching", label: "Teaching" },
+  { href: "/photos", label: "Photos" },
+];
+
+const pathname = Astro.url.pathname.replace(/\/+$/, "") || "/";
+const isActive = (href: string) =>
+  href === "/" ? pathname === "/" : pathname === href;
 ---
 
-<nav data-open="false">
-  <div class="first-row">
-    <a href="/" aria-label="home">
-      <Image class="nav-icon" src={geeeWide} alt="" loading="eager" />
-    </a>
-    <div class="spacer"></div>
-    <MdiMenu id="nav-toggle" />
-  </div>
-  <div class="spacer"></div>
-  <div class="links">
-    <a href="/">Home</a>
-    <a href="/research">Research</a>
-    <a href="/group">Group</a>
-    <a href="/publications">Publications</a>
-    <a href="/teaching">Teaching</a>
-    <a href="/photos">Photos</a>
+<nav data-open="false" aria-label="Main navigation">
+  <div class="nav-inner">
+    <div class="first-row">
+      <a class="brand" href="/" aria-label="home">
+        <Image class="nav-icon" src={geeeWide} alt="GEEE" loading="eager" />
+      </a>
+      <button
+        type="button"
+        id="nav-toggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <MdiMenu class="menu-icon" />
+      </button>
+    </div>
+    <div class="links" id="nav-links">
+      {links.map((link) => (
+        <a
+          href={link.href}
+          aria-current={isActive(link.href) ? "page" : undefined}
+        >
+          {link.label}
+        </a>
+      ))}
+    </div>
   </div>
 </nav>
 
 <script>
-  document.getElementById("nav-toggle")?.addEventListener("click", () => {
-    const nav = document.querySelector("nav");
-    const links = document.querySelector(".links") as HTMLDivElement | null;
+  const toggle = document.getElementById("nav-toggle");
+  const nav = document.querySelector("nav");
+  const links = document.getElementById("nav-links");
+
+  toggle?.addEventListener("click", () => {
     if (!nav || !links) return;
-    if (nav.dataset.open === "true") {
-      nav.dataset.open = "false";
-      links.style.maxHeight = "0";
+    const isOpen = nav.dataset.open === "true";
+    if (isOpen) {
+      links.style.maxHeight = `${links.scrollHeight}px`;
+      void links.offsetHeight;
+      links.style.maxHeight = "0px";
     } else {
-      nav.dataset.open = "true";
+      links.style.maxHeight = "0px";
+      void links.offsetHeight;
       links.style.maxHeight = `${links.scrollHeight}px`;
     }
+    nav.dataset.open = isOpen ? "false" : "true";
+    toggle.setAttribute("aria-expanded", isOpen ? "false" : "true");
   });
 </script>
 
@@ -43,46 +73,68 @@ import geeeWide from "../images/geee_wide.svg";
   nav {
     position: sticky;
     top: 0;
-    z-index: 2;
-    border-bottom: 1pt solid hsl(27deg 40% 95%);
-    padding: 0 20px;
-    background-image: radial-gradient(
-      ellipse at 50% 0,
-      hsl(39deg 97% 88% / 90%) 0,
-      hsl(39deg 97% 96% / 90%) 100%
-    );
+    z-index: 10;
+    border-bottom: 1px solid hsl(28deg 22% 88% / 65%);
+    background-color: hsl(32deg 33% 98.5% / 92%);
   }
 
-  @supports (backdrop-filter: blur(1ex)) {
+  @supports (backdrop-filter: blur(16px)) {
     nav {
-      backdrop-filter: saturate(200%) blur(1ex);
-      background-image: radial-gradient(
-        ellipse at 50% 0,
-        hsl(39deg 97% 88% / 80%) 0,
-        hsl(39deg 97% 98% / 80%) 80%
-      );
+      backdrop-filter: saturate(160%) blur(16px);
+      background-color: hsl(32deg 33% 98.5% / 76%);
     }
   }
 
-  .nav-icon {
-    height: 4rem;
-    width: auto;
-  }
-
-  .spacer {
-    flex-grow: 1;
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
   }
 
   .first-row {
     display: flex;
     align-items: center;
+    justify-content: space-between;
+    height: 4.2rem;
+  }
+
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    text-decoration: none;
+  }
+
+  .nav-icon {
+    height: 4rem;
+    width: auto;
+    display: block;
+  }
+
+  #nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+
+  #nav-toggle:hover {
+    color: var(--color-accent);
+  }
+
+  .menu-icon {
+    width: 1.4rem;
+    height: 1.4rem;
   }
 
   .links {
     overflow: hidden;
-    transition-property: all;
-    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
-    transition-duration: 1000ms;
+    transition: max-height 240ms ease;
   }
 
   nav[data-open="false"] .links {
@@ -91,29 +143,33 @@ import geeeWide from "../images/geee_wide.svg";
 
   .links > a {
     display: block;
-    border-top: 1px dashed hsl(27deg 90% 85%);
-    padding: 5px 15px;
-    color: hsl(27deg 90% 45%);
+    border-top: 1px solid var(--color-border);
+    padding: 0.65rem 0.25rem;
+    color: hsl(24deg 14% 28%);
     text-decoration: none;
-    font-weight: 600;
-    line-height: 2em;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: -0.005em;
+    line-height: 1.4;
+    transition: color 160ms ease;
   }
 
-  .links > a:hover {
-    color: hsl(27deg 80% 60%);
-  }
-
-  #nav-toggle {
-    width: 1.5rem;
-    height: 1.5rem;
-    color: hsl(27deg 90% 40%);
+  .links > a:hover,
+  .links > a[aria-current="page"] {
+    color: var(--color-accent);
   }
 
   /* Desktop style */
-  @media screen and (width >= 1000px) {
-    nav {
+  @media screen and (width >= 820px) {
+    .nav-inner {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      height: 4.2rem;
+    }
+
+    .first-row {
+      height: auto;
     }
 
     #nav-toggle {
@@ -121,12 +177,22 @@ import geeeWide from "../images/geee_wide.svg";
     }
 
     .links {
-      max-height: 5rem !important;
+      display: flex;
+      align-items: center;
+      gap: 1.65rem;
+      overflow: visible;
+      max-height: none !important;
     }
 
     .links > a {
-      display: inline;
-      border-top-width: 0;
+      display: inline-block;
+      border-top: 0;
+      border-bottom: 1.5px solid transparent;
+      padding: 0.3rem 0;
+    }
+
+    .links > a[aria-current="page"] {
+      border-bottom-color: var(--color-accent);
     }
   }
 </style>

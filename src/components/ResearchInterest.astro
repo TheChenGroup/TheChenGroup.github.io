@@ -5,6 +5,7 @@ import { getImageMetadata } from "../images";
 
 interface Props {
   image: string | ImageMetadata;
+  href: string;
   class?: string;
 }
 
@@ -12,15 +13,76 @@ const image = await getImageMetadata(Astro.props.image);
 ---
 
 <div class:list={["research-interest", Astro.props.class]}>
-  <Image src={image} alt="" width={200} densities={[1.5, 2]} />
-  <div class="research-description">
-    <slot />
-  </div>
+  <a class="research-interest-link" href={Astro.props.href}>
+    <Image src={image} alt="" width={200} densities={[1.5, 2]} />
+    <div class="research-description">
+      <slot />
+    </div>
+  </a>
 </div>
 
 <style>
   .research-interest {
-    width: 200px;
     text-align: center;
+  }
+
+  .research-interest-link {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    height: 100%;
+    padding: 1rem 0.75rem 0.9rem;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    background-color: var(--color-surface);
+    text-decoration: none;
+    transition:
+      transform 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease;
+  }
+
+  .research-interest-link img {
+    display: block;
+    width: 100%;
+    max-width: 185px;
+    height: 145px;
+    object-fit: contain;
+    transition: transform 240ms ease;
+  }
+
+  .research-description {
+    font-size: 1rem;
+    line-height: 1.4;
+    letter-spacing: -0.01em;
+  }
+
+  .research-interest-link:hover,
+  .research-interest-link:focus-visible {
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, currentcolor 40%, var(--color-border));
+    box-shadow: 0 6px 18px hsl(24deg 20% 20% / 6%);
+  }
+
+  .research-interest-link:hover img,
+  .research-interest-link:focus-visible img {
+    transform: scale(1.02);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .research-interest-link,
+    .research-interest-link img {
+      transition: none;
+    }
+
+    .research-interest-link:hover,
+    .research-interest-link:focus-visible,
+    .research-interest-link:hover img,
+    .research-interest-link:focus-visible img {
+      transform: none;
+    }
   }
 </style>

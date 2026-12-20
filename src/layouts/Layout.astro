@@ -31,7 +31,8 @@ const title = Astro.props.frontmatter.title;
     <main>
       <slot />
     </main>
-  </body><footer>
+  </body>
+  <footer>
     <div>&copy; 2018&ndash;2026, Ji Chen's Group</div>
   </footer>
 
@@ -50,9 +51,13 @@ const title = Astro.props.frontmatter.title;
   <style is:global>
     html {
       overscroll-behavior: none;
-      font-size: 18px;
+      font-size: 17px;
+      background-color: var(--color-bg);
+      color: var(--color-ink);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       font-family:
-				/* Prefer English font, then system fonts */
+    				/* Prefer English font, then system fonts */
         var(--font-inter), Arial, Helvetica, sans-serif, ui-sans-serif,
         system-ui, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol",
         "Noto Color Emoji";
@@ -62,17 +67,30 @@ const title = Astro.props.frontmatter.title;
       scroll-margin-top: 5rem;
     }
 
+    ::selection {
+      background-color: var(--color-accent-soft);
+      color: var(--color-accent-strong);
+    }
+
+    :focus-visible {
+      outline: 2px solid
+        color-mix(in srgb, var(--color-accent) 60%, transparent);
+      outline-offset: 2px;
+    }
+
     footer {
-      margin-bottom: 1rem;
-      margin-top: 4rem;
-      line-height: 2em;
+      max-width: 1100px;
+      margin: 4.5rem auto 0;
+      padding: 1.5rem 20px 2rem;
+      border-top: 1px solid var(--color-border);
+      line-height: 1.8;
       text-align: center;
-      font-size: 0.9rem;
-      color: #999;
+      font-size: 0.85rem;
+      color: var(--color-ink-muted);
     }
 
     footer a {
-      color: #999;
+      color: var(--color-ink-muted);
       margin: 0 5px;
     }
 
@@ -80,15 +98,23 @@ const title = Astro.props.frontmatter.title;
       max-width: 1100px;
       margin: auto;
       padding: 0 20px;
-      line-height: 1.5;
+      line-height: 1.65;
     }
 
     main a {
-      text-decoration: none;
+      text-decoration: underline dotted 1px;
+      text-decoration-color: color-mix(in srgb, currentcolor 55%, transparent);
+      text-underline-offset: 3px;
+      transition:
+        color 160ms ease,
+        text-decoration-color 160ms ease;
     }
 
-    main a:hover {
-      text-decoration: underline;
+    main a:hover,
+    main a:focus-visible {
+      text-decoration-style: solid;
+      text-decoration-color: currentcolor;
+      text-decoration-thickness: from-font;
     }
 
     main svg {

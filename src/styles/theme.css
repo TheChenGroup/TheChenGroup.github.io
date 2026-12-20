@@ -1,30 +1,66 @@
+:root {
+  --color-bg: hsl(32deg 33% 98.5%);
+  --color-surface: hsl(0deg 0% 100%);
+  --color-ink: hsl(24deg 14% 18%);
+  --color-ink-muted: hsl(24deg 10% 45%);
+  --color-border: hsl(28deg 22% 88%);
+  --color-accent: hsl(24deg 78% 42%);
+  --color-accent-strong: hsl(22deg 80% 35%);
+  --color-accent-link: hsl(26deg 82% 42%);
+  --color-accent-soft: hsl(28deg 65% 96%);
+}
+
 main {
   h1,
   li::marker {
-    color: hsl(27deg 90% 40%);
+    color: var(--color-accent);
+  }
+
+  h1 {
+    font-size: 1.65rem;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
+    margin-top: 3.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  > h1:first-child {
+    margin-top: 2.5rem;
   }
 
   h2 {
-    color: hsl(27deg 90% 35%);
+    color: var(--color-accent-strong);
+    font-size: 1.28rem;
+    font-weight: 600;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+    margin-top: 2.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.35;
+    margin-top: 0;
+    margin-bottom: 0.5rem;
   }
 
   a {
-    color: hsl(27deg 90% 45%);
+    color: var(--color-accent-link);
   }
 
   h1::after {
-    background-color: hsl(27deg 90% 35%);
-    border-radius: 0.25rem;
+    background-color: var(--color-accent);
+    border-radius: 999px;
     content: "";
     display: block;
-    height: 0.25rem;
-    width: 5rem;
-    margin-top: 0.2em;
-    transition: all linear 500ms;
-  }
-
-  h1:hover::after {
-    width: 8rem;
+    height: 1.5px;
+    width: 2.25rem;
+    margin-top: 0.45rem;
+    opacity: 0.85;
   }
 }
 

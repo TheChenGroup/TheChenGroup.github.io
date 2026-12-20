@@ -26,8 +26,8 @@ const image = await getImageMetadata(Astro.props.image);
     flex-wrap: wrap-reverse;
     justify-content: center;
     align-items: center;
-    gap: 2rem;
-    padding: 20px 0;
+    gap: 2.25rem;
+    padding: 1.5rem 0;
   }
 
   .image-holder {
@@ -38,10 +38,13 @@ const image = await getImageMetadata(Astro.props.image);
   img {
     width: 100%;
     height: auto;
+    display: block;
+    border-radius: 6px;
   }
 
   .research-description {
     flex-basis: 20rem;
     flex-grow: 2;
+    line-height: 1.65;
   }
 </style>

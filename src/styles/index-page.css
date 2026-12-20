@@ -1,7 +1,7 @@
 main .arrow-right {
   width: 1em;
   height: 1em;
-  transition: all linear 200ms;
+  transition: transform 200ms ease;
 }
 
 main .arrow-right:hover {
@@ -10,7 +10,24 @@ main .arrow-right:hover {
 
 main .research-interest-list {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  place-items: end center;
-  gap: 1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: stretch;
+}
+
+@media screen and (width < 820px) {
+  main .research-interest-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media screen and (width < 460px) {
+  main .research-interest-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+main .section-note {
+  margin-top: 1.25rem;
 }
